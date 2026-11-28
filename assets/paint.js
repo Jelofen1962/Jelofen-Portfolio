@@ -1,4 +1,4 @@
-/* A single canvas and a shared paint reserve for every portfolio page. */
+/* one wall, one can. no free refills just for switching pages */
 (() => {
   'use strict';
   const core=window.JeloPaintCore;
@@ -12,7 +12,7 @@
   const store={get(key,fallback){try{return localStorage.getItem('jelo-v10:'+key)??fallback;}catch{return fallback;}},set(key,value){try{localStorage.setItem('jelo-v10:'+key,String(value));}catch{}}};
   const tracker=new ShakeTracker();
   const palette={duo:['#ff76bd','#d3ff63'],pink:['#ff76bd','#e54b98'],acid:['#d3ff63','#a9ce4f'],paper:['#f7f1e4','#b9bbae']};
-  const nozzles={fine:{size:39,cost:.26,spacing:9},wide:{size:70,cost:.46,spacing:13},splash:{size:112,cost:.78,spacing:19}};
+  const nozzles={fine:{size:39,cost:.15,spacing:9},wide:{size:70,cost:.36,spacing:13},splash:{size:112,cost:.48,spacing:19}};
   let ink=store.get('ink','duo'), nozzle=store.get('nozzle','wide');
   if(!palette[ink])ink='duo';if(!nozzles[nozzle])nozzle='wide';
   let paint=readPaint(store.get('paint','100'));

@@ -1,4 +1,4 @@
-"""Export the printable résumé from the exact generated source."""
+"""make the resume PDF from the actual generated page"""
 from verify import ROOT, embedded_html
 from playwright.sync_api import sync_playwright
 import argparse

@@ -1,4 +1,4 @@
-"""Verify static source and Chromium rendering, optionally through a real local HTTP server."""
+"""check the source and chromium renders, local server optional"""
 import argparse
 import base64
 import csv
@@ -49,7 +49,7 @@ def source_checks():
 
 
 def embedded_html(path):
-    """Use exact source with asset transport inlined for environments blocking URL navigation."""
+    """inline the real assets when the browser refuses to open local URLs"""
     soup=BeautifulSoup(path.read_text(),'html.parser')
     style=soup.new_tag('style'); style.string=CSS
     for asset in ('noise.svg','spray-can.svg'):
@@ -114,8 +114,8 @@ def browser_checks(args):
                 check(f'{name} {width}px menu fits',page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'))
                 page.keyboard.press('Escape'); check(f'{name} {width}px menu Escape',not menu.evaluate('(x)=>x.open'))
                 if width==1440 and not args.url:
-                    # The sandbox blocks browser URL navigation. Verify each link's native activation,
-                    # then validate the exact local target separately in source_checks().
+                    # sandbox won't let the browser navigate, so check the click here
+                    # and check where it actually goes in source_checks()
                     links=page.evaluate('''() => {const a=[...document.querySelectorAll('a[href]')];const received=[];function listen(e){const link=e.target.closest('a');if(link){e.preventDefault();received.push(link.getAttribute('href'));}}document.addEventListener('click',listen);a.forEach(x=>x.click());document.removeEventListener('click',listen);return {count:a.length,received:received.length};}''')
                     check(f'{name} anchor activations',links['count']==links['received'],links)
         page.set_viewport_size({'width':1440,'height':1000})
@@ -155,7 +155,7 @@ def browser_checks(args):
         before=amount();page.mouse.move(24,240);page.mouse.down();page.mouse.move(24,450,steps=12);page.mouse.up();check('Global pointer spray consumes paint',amount()<before,amount())
         page.wait_for_timeout(200);before=amount();load(ROOT/'projects.html');check('Paint quantity persists',amount()==before,(before,amount()))
         page.locator('#paint-open').click();page.locator('#refill-quick').click();page.wait_for_function("!document.body.classList.contains('is-refilling')");check('Manual refill bounded',0<amount()-before<=26,(before,amount()))
-        # Force a known empty reserve in the storage fixture, then reload the actual UI.
+        # start with an empty can on purpose, then reload the real UI
         if not args.url:page.evaluate("window.__testStore['jelo-v10:paint']='0'")
         else:page.evaluate("localStorage.setItem('jelo-v10:paint','0')")
         load(ROOT/'index.html');check('Empty reserve stays empty after reload',amount()==0,amount())

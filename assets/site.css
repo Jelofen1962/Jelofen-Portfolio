@@ -286,7 +286,7 @@ html[data-motion=off] *, html[data-motion=off] *::before, html[data-motion=off] 
   @page { size: A4; margin: 13mm; }
 }
 
-/* V9: kinetic street editorial. Layout stays readable without scripting or motion. */
+/* street print layout. still works with JS or motion off */
 :root {
   --ink: #141615; --wall: #242824; --paper: #f7f1e4;
   --pink: #ff76bd; --acid: #d3ff63; --muted: #c7cbc3; --line: #5b6158;
@@ -420,7 +420,7 @@ html[data-motion=off] .artwork svg,html[data-motion=off] .cover h1 img,html[data
 @media (prefers-reduced-motion: reduce) { .artwork svg,.cover h1 img,.project-index li { transform: none !important; } }
 @media print { body { background-image: none; user-select: text; } .read-progress,.diagram-play { display: none !important; } }
 
-/* V11 / print-shop edition. One paper/ink system; motion is a separate layer. */
+/* print shop vibes. ink and paper first, animation on top */
 :root { --ink:#151817;--wall:#252b27;--paper:#f5efe3;--pink:#ff76bd;--acid:#d3ff63;--line:#626a60;--muted:#c9ccc4;--flock-x:0px;--flock-y:0px;--gutter:clamp(18px,4.2vw,72px); }
 html { background:#151817; }
 body { isolation:isolate;background:transparent; }
@@ -483,7 +483,7 @@ body.spray-on { cursor:url('spray-can.svg') 6 26,crosshair; }
 body.spray-on :is(a,button,summary,label,select) { cursor:pointer; }
 body.spray-on :is(input,textarea,[contenteditable=true]) { cursor:text; }
 body.touch-spray main,body.touch-spray .site-footer { touch-action:none; }
-/* Clean, varied editorial surfaces: no texture stamped onto every card. */
+/* not every panel needs to be covered in dots pls */
 main.wrap { max-width:1250px;padding-top:clamp(34px,5vw,68px); }
 .cover { gap:16px;grid-template-columns:minmax(0,1.35fr) minmax(0,.92fr); }
 .cover-copy { background:#202522;border:1px solid #687167;border-radius:7px;box-shadow:5px 5px 0 #101310;min-height:clamp(390px,39vw,540px);padding:clamp(24px,4vw,60px); }
@@ -512,7 +512,7 @@ main.wrap { max-width:1250px;padding-top:clamp(34px,5vw,68px); }
 .studio-promo { background:var(--acid);color:var(--ink);border:2px solid var(--ink); }
 .studio-promo .serial { color:#354521; }
 .site-footer { position:relative; }
-/* 2D frame animation: stamp, line wipe, squash and ink impact. No hover lifting. */
+/* actual cartoon frames: squash, stamp, wipe, ink. no floating card nonsense */
 .artwork svg:not(.ui-icon),.cover h1:hover img { transform:none;transition:none; }
 .desktop-nav a,.icon-button,.menu summary,.button,.text-link,.project-entry,.project-index li { transition:background-color .16s,color .16s,border-color .16s,box-shadow .16s; }
 .button:hover .ui-icon,.text-link:hover .ui-icon { transform:none; }
@@ -542,7 +542,7 @@ html[data-motion=on] .cover .actions { animation:panel-stamp .3s .22s both; }
 @media (max-width:360px){ .wordmark{font-size:1.7rem;padding-inline:2px}.nav-tools{padding-left:2px}.paint-pill{min-width:65px;font-size:.75rem}.paint-pill .ui-icon{width:15px}.mobile-menu summary{padding-inline:0}.paint-panel{padding:12px}.paint-settings{grid-template-columns:1.2fr 1fr;gap:5px}.ink-choice{min-width:34px}.mobile-menu nav{position:fixed;top:78px;right:12px;left:12px;min-width:0} }
 @media (prefers-reduced-motion:reduce){.bg-flock{transform:none}.comic-impact{display:none} }
 @media print{.site-atmosphere,.shake-tooltip,.paint-panel{display:none!important}html,body{background:white!important}.resume-paper{box-shadow:none!important} }
-/* Native cross-page comic wipe on supporting browsers. Fallback is normal navigation. */
+/* comic page wipe if the browser gets it, normal links if not */
 ::view-transition-old(root) { animation:old-print .18s ease-out both; }
 ::view-transition-new(root) { animation:new-print .32s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes old-print { from{opacity:1}to{opacity:.55} }

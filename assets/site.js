@@ -1,10 +1,10 @@
 (() => {
   'use strict';
   const root = document.documentElement;
-  const prefix = 'jelo-v10:'; // Keep existing motion preferences.
+  const prefix = 'jelo-v10:'; // keep the old motion settings, no surprise resets
   const store = {
     get(key, fallback) { try { return localStorage.getItem(prefix + key) ?? fallback; } catch { return fallback; } },
-    set(key, value) { try { localStorage.setItem(prefix + key, String(value)); } catch { /* The site still works without storage. */ } }
+    set(key, value) { try { localStorage.setItem(prefix + key, String(value)); } catch { /* storage said nah, we move on */ } }
   };
   const menus = [...document.querySelectorAll('.menu')];
   menus.forEach(menu => menu.addEventListener('toggle', () => {
@@ -71,7 +71,7 @@
   }
   const print = document.querySelector('.print-control');
   if (print) { print.hidden = false; print.addEventListener('click', () => window.print()); }
-  // Native command dialog: all destinations exist in HTML; search is a progressive enhancement.
+  // ctrl+k magic. the links are already in the HTML, JS just filters them
   const command = document.querySelector('#command-dialog');
   const commandOpen = document.querySelector('#command-open');
   if (command && commandOpen && typeof command.showModal === 'function') {
@@ -114,16 +114,16 @@
       if ((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='k') { if(document.querySelector('dialog[open]')&&!command.open)return; event.preventDefault(); if(command.open)command.close(); else showCommands(); }
     });
   }
-  // One scheduled update per scroll frame; the line reports actual reading progress.
+  // one update per frame. no scroll event spam
   const progress = document.querySelector('.read-progress');
   let frame = 0;
   function updateProgress() { frame=0; const max=root.scrollHeight-innerHeight; progress?.style.setProperty('--read', String(max>0?Math.max(0,Math.min(1,scrollY/max)):0)); }
   function scheduleProgress() { if(!frame)frame=requestAnimationFrame(updateProgress); }
   addEventListener('scroll',scheduleProgress,{passive:true}); addEventListener('resize',scheduleProgress,{passive:true}); scheduleProgress();
   const motionAllowed = ()=>!reduced.matches && root.dataset.motion!=='off';
-  // Skip optional cross-document transitions when the visitor disables effects.
+  // motion off means off, even between pages
   for (const eventName of ['pageswap','pagereveal']) addEventListener(eventName,event=>{if(!motionAllowed())event.viewTransition?.skipTransition();});
-  // Diagrams animate actual conceptual connections, never a fake live service.
+  // make the diagram move, not pretend there is a backend running
   const flowButtons = [...document.querySelectorAll('.diagram-play')];
   function syncFlow() { flowButtons.forEach(button=>{ if(!motionAllowed()) { button.closest('.diagram').classList.remove('is-flowing'); button.querySelector('span').textContent='Animate flow'; } button.disabled=!motionAllowed(); button.title=motionAllowed()?'Animate the conceptual diagram':'Enable motion to animate this diagram'; }); }
   flowButtons.forEach(button=>{
@@ -137,12 +137,12 @@
     });
   });
   new MutationObserver(syncFlow).observe(root,{attributes:true,attributeFilter:['data-motion']}); syncFlow();
-  // Entering an editorial chapter gets one short accent, with no hidden content.
+  // tiny entrance animation, content stays visible either way
   if ('IntersectionObserver' in window) {
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){if(motionAllowed())entry.target.classList.add('motion-arrive');observer.unobserve(entry.target);}}),{threshold:.12});
     document.querySelectorAll('.section-heading,.work-band,.studio-promo,.chapter,.case-intro').forEach(el=>observer.observe(el));
   }
-  // One short comic impact per actual action, never on a passive hover.
+  // click gets a comic hit. hovering alone gets nothing
   document.addEventListener('click', event => {
     const control=event.target.closest('.button, .diagram-play, .icon-button, .paint-pill, .ink-choice');
     if(!motionAllowed() || !control || control.disabled) return;
@@ -156,7 +156,7 @@
     pop.innerHTML='<svg viewBox="0 0 80 80" width="80" height="80"><path d="M40 1l4 24 17-17-8 24 26-4-24 13 24 12-26-3 8 24-17-17-4 23-5-23-17 17 8-24-25 3 23-12L1 28l25 4-8-24 17 17z" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';
     document.body.append(pop); setTimeout(()=>pop.remove(),420);
   });
-  // Coherent pointer response is applied to the entire dot flock, not individual dots.
+  // move the whole dot squad together, not a million separate dots
   let pointerFrame=0, px=0,py=0;
   addEventListener('pointermove',event=>{
     if(!motionAllowed() || event.pointerType==='touch')return;
@@ -164,6 +164,6 @@
     if(!pointerFrame)pointerFrame=requestAnimationFrame(()=>{pointerFrame=0;root.style.setProperty('--flock-x',`${px}px`);root.style.setProperty('--flock-y',`${py}px`);});
   },{passive:true});
   document.addEventListener('visibilitychange',()=>root.classList.toggle('page-hidden',document.hidden));
-  // Owner requested non-selectable page text. Editing and downloaded files are unaffected.
+  // no text selection on the wall. inputs and downloads are still chill
   document.addEventListener('copy',event=>{if(!event.target.closest?.('input,textarea,[contenteditable=true]'))event.preventDefault();});
 })();

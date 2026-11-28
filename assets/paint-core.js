@@ -1,4 +1,4 @@
-/* Pure gesture and paint mechanics; also used by the Node regression tests. */
+/* shake math lives here so we can test it without a browser */
 (function(root){
   'use strict';
   const clamp = (value,min,max) => Math.min(max,Math.max(min,value));
