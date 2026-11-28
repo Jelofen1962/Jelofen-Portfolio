@@ -1,0 +1,60 @@
+AMIRREZA TAATI VESAL
+Full-stack software developer | Backend, automation and systems
+Tehran, Iran
+https://github.com/Jelofen1962
+https://www.linkedin.com/in/amirreza-taati-aa90112a0
+
+EXPERIENCE
+Software Developer | Parin Sanat Pasargad
+Sep/Oct 2026 – present
+Development of internal software, business automation systems and web-based operational workflows.
+- Web automation and automated data entry
+- Data analysis and internal productivity tools
+- E-commerce, digital marketing and SEO workflows
+
+Freelance Full-Stack Web Developer | Karlancer
+Aug/Sep 2024 – Mar/Apr 2026
+End-to-end web applications and backend services for freelance clients.
+- REST APIs, authentication and authorization
+- Responsive interfaces with React and Next.js
+- Node.js, MongoDB and Redis backend development
+- Requirements analysis and project delivery
+
+Web Designer | Bolbol Jan
+Aug/Sep 2024 – Mar/Apr 2025
+Frontend implementation and maintenance for a video entertainment business.
+- Responsive product interfaces
+- Usability improvements and team collaboration
+- Maintenance of existing functionality
+
+Web Designer | Seko Educational Group
+Jun/Jul 2023 – Jun/Jul 2024
+Website design and maintenance in the education sector.
+- Responsive web design
+- Translating UI designs into functional pages
+- Visual structure, usability and page maintenance
+
+PROJECTS
+Jelo Co-Lab | Shared VS Code workspaces, hosted on your own server.
+https://github.com/Jelofen1962/Jelo-Co-Lab
+Jelopathy | A local-first desktop messenger with a lightweight relay.
+https://github.com/Jelofen1962/Jelopathy
+Blackbox Share | A LAN file server packaged as a single Windows executable.
+https://github.com/Jelofen1962/blackbox-share
+RWV | Package web applications into native desktop and mobile apps.
+https://github.com/Jelofen1962/RWV
+Jelo Tab Guardian | Keep important Chrome and Edge tabs from closing accidentally.
+https://github.com/Jelofen1962/jelofen-tab-guardian
+JeloPad | A networked virtual controller bridge for GoldHEN-enabled PS4 consoles.
+https://github.com/Jelofen1962/JeloPad
+
+SKILLS (SELF-REPORTED)
+Advanced: JavaScript, Python, Java, Go, PHP, Node.js, React, Next.js, Angular, Vue.js, Django, Flutter, Android Development, REST API, MongoDB, Redis, Git, Figma
+Intermediate: TypeScript, Kotlin, Dart, Laravel, React Native, Docker, RabbitMQ, MySQL, Linux, Unit Testing
+Beginner: Rust, PostgreSQL
+
+EDUCATION
+Mathematics and Physics Diploma
+English: native-level, self-reported
+
+Source: supplied November 2026 scan. Dates are approximate.

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 872 202">
+  <title>Amirreza</title>
+  <defs>
+    <g id="tag" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M29 161 105 27 120 156 M56 116 128 105 M153 154 164 79 183 142 218 79 229 149 M253 145 267 78 M276 42 277 44 M297 148 311 79 312 103 Q338 69 357 85 M372 147 387 76 386 103 Q413 69 431 84 M450 112 507 96 Q512 74 485 76 Q450 81 445 120 Q439 151 474 151 Q495 150 514 133 M537 83 603 76 535 149 610 144 M683 93 Q659 70 635 98 Q606 142 642 150 Q665 154 681 120 L692 80 687 143 Q703 158 721 137"/>
+      <path d="M35 175 Q258 163 427 169 T737 154" stroke-width="8"/>
+    </g>
+    <pattern id="grain" width="13" height="11" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".65" fill="#231d25" opacity=".55"/><circle cx="9" cy="8" r=".8" fill="#fff" opacity=".35"/></pattern>
+    <mask id="letter-mask"><use href="#tag" stroke="white" stroke-width="27"/></mask>
+  </defs>
+  <g transform="translate(27 4) skewX(-5)">
+    <use href="#tag" transform="translate(12 8)" stroke="#0b0c0c" stroke-width="39"/>
+    <use href="#tag" transform="translate(6 6)" stroke="#c9ff55" stroke-width="32"/>
+    <use href="#tag" stroke="#151619" stroke-width="36"/>
+    <use href="#tag" stroke="#ff70bd" stroke-width="25"/>
+    <use href="#tag" stroke="#ff9bd1" stroke-width="7" transform="translate(-3 -4)" opacity=".58"/>
+    <rect width="790" height="195" fill="url(#grain)" mask="url(#letter-mask)"/>
+    <path d="M738 87h30m-20 12h40M10 60h22m-17 11h20" stroke="#c9ff55" stroke-width="5" stroke-linecap="square"/>
+    <path d="M735 105h38M14 54h24" stroke="#ff70bd" stroke-width="5"/>
+  </g>
+</svg>
